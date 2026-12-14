@@ -13,7 +13,7 @@ xgboost>=1.7.5
 # 📈 VISUALIZATION
 # ---------------------------------------------
 matplotlib>=3.7.1      # Base library for plotting graphs, charts, and visualizations
-seaborn>=0.12.2        # High-level interface for drawing attractive and informative statistical graphics (built on matplotlib)
+seaborn>=0.13.2        # High-level interface for drawing attractive and informative statistical graphics (built on matplotlib)
 
 # ---------------------------------------------
 # 📦 EXPERIMENT TRACKING & MODEL MANAGEMENT
