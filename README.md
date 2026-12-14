@@ -38,6 +38,7 @@ To begin, ensure the following tools are installed on your system:
 - [Visual Studio Code](https://code.visualstudio.com/) or your preferred editor
 - [UV – Python package and environment manager](https://github.com/astral-sh/uv)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) **or** [Podman Desktop](https://podman-desktop.io/)
+- [Docker Hub Repository]  (docker push alanchc/mlops:tagname)
 
 ---
 
