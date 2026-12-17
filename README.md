@@ -122,6 +122,11 @@ Apply transformations and generate features:
 python src/features/engineer.py   --input data/processed/cleaned_house_data.csv   --output data/processed/featured_house_data.csv   --preprocessor models/trained/preprocessor.pkl
 ```
 
+### xgboost needs the OpenMP runtime (libomp), which macOS doesn't include. The "32-bit Python" line in your message is a generic hint and doesn't apply. Your Python is x86_64 and the library is simply missing.
+```bash
+brew install libomp
+```
+
 ---
 
 ### 📈 Step 3: Modeling & Experimentation
