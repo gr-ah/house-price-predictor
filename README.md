@@ -157,6 +157,15 @@ podman image build -t fastapi .
 
 -list
 podman images
+
+-run locally
+podman run -idtP fastapi:latest
+podman ps
+
+--verify
+curl -X POST "http://localhost:34525/predict" \
+-H "Content-Type: application/json" \
+-d '{"sqft": 1500, "bedrooms": 3, "bathrooms": 2, "location": "suburban", "year_built": 2000, "condition": "fair"}'
 ```
 
 Once you have launched both the apps, you should be able to access streamlit web ui and make predictions. 
