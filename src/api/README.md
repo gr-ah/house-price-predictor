@@ -12,6 +12,29 @@ Following is all the information you would need to start building the container 
 
 Directory structure inside the container should look like this 
 
+## Build image from Dockerfile using docker or podman
+
+```
+-build
+podman image build -t fastapi .
+
+-list
+podman images
+podman tag localhost/fastapi:latest docker.io/alanchc/mlops:fastapi
+
+-run locally
+podman run -idtP alanchc/mlops:fastapi
+podman ps
+
+-logs
+podman logs 4b0fe646d694
+
+--verify
+curl -X POST "http://localhost:34525/predict" \
+-H "Content-Type: application/json" \
+-d '{"sqft": 1500, "bedrooms": 3, "bathrooms": 2, "location": "suburban", "year_built": 2000, "condition": "fair"}'
+```
+
 ```
 /app
   main.py
