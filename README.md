@@ -38,6 +38,7 @@ To begin, ensure the following tools are installed on your system:
 - [Visual Studio Code](https://code.visualstudio.com/) or your preferred editor
 - [UV – Python package and environment manager](https://github.com/astral-sh/uv)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) **or** [Podman Desktop](https://podman-desktop.io/)
+- [Docker Hub Repository]  (docker push alanchc/mlops:tagname)
 
 ---
 
@@ -94,7 +95,7 @@ Access the MLflow UI at [http://localhost:5555](http://localhost:5555)
 If you prefer an interactive experience, launch JupyterLab with:
 
 ```bash
-uv python -m jupyterlab
+uv run python -m jupyterlab
 # or
 python -m jupyterlab
 ```
@@ -121,6 +122,12 @@ Apply transformations and generate features:
 python src/features/engineer.py   --input data/processed/cleaned_house_data.csv   --output data/processed/featured_house_data.csv   --preprocessor models/trained/preprocessor.pkl
 ```
 
+### xgboost needs the OpenMP runtime (libomp), which macOS doesn't include. The "32-bit Python" line in your message is a generic hint and doesn't apply. Your Python is x86_64 and the library is simply missing.
+
+```bash
+brew install libomp
+```
+
 ---
 
 ### 📈 Step 3: Modeling & Experimentation
@@ -141,7 +148,6 @@ The code for both the apps are available in `src/api` and `streamlit_app` alread
   * Add a  `Dockerfile` in the root of the source code for building FastAPI  
   * Add `streamlit_app/Dockerfile` to package and build the Streamlit app  
   * Add `docker-compose.yaml` in the root path to launch both these apps. be sure to provide `API_URL=http://fastapi:8000` in the streamlit app's environment. 
-
 
 Once you have launched both the apps, you should be able to access streamlit web ui and make predictions. 
 
