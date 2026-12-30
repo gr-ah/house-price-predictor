@@ -12,6 +12,8 @@ permissions:
 jobs:
   workflow:
     runs-on: ubuntu-latest
+    # DOCKERHUB_USERNAME / DOCKERHUB_TOKEN are stored in this environment, not at repo level
+    environment: Dev
 
     steps:
 
