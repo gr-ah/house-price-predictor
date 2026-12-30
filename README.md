@@ -149,25 +149,6 @@ The code for both the apps are available in `src/api` and `streamlit_app` alread
   * Add `streamlit_app/Dockerfile` to package and build the Streamlit app  
   * Add `docker-compose.yaml` in the root path to launch both these apps. be sure to provide `API_URL=http://fastapi:8000` in the streamlit app's environment. 
 
-## Build image from Dockerfile using docker or podman
-
-```
--build
-podman image build -t fastapi .
-
--list
-podman images
-
--run locally
-podman run -idtP fastapi:latest
-podman ps
-
---verify
-curl -X POST "http://localhost:34525/predict" \
--H "Content-Type: application/json" \
--d '{"sqft": 1500, "bedrooms": 3, "bathrooms": 2, "location": "suburban", "year_built": 2000, "condition": "fair"}'
-```
-
 Once you have launched both the apps, you should be able to access streamlit web ui and make predictions. 
 
 You could also test predictions with FastAPI directly using 
