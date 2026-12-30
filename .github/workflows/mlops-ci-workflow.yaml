@@ -59,6 +59,26 @@ jobs:
         --output data/processed/featured_house_data.csv \
         --preprocessor models/trained/preprocessor.pkl
 
+    - name: Start MLflow Server
+      run: |
+        nohup mlflow server \
+          --host 127.0.0.1 \
+          --port 5555 \
+          --backend-store-uri sqlite:///mlflow.db \
+          --default-artifact-root ./mlartifacts \
+          > mlflow-server.log 2>&1 &
+        # wait up to 60s for the server to become healthy
+        for i in $(seq 1 30); do
+          if curl -sf http://127.0.0.1:5555/health > /dev/null; then
+            echo "MLflow server is up"
+            exit 0
+          fi
+          sleep 2
+        done
+        echo "MLflow server failed to start"
+        cat mlflow-server.log
+        exit 1
+
     - name: Run Model Training
       run: |
         python src/models/train_model.py \
