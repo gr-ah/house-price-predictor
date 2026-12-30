@@ -28,6 +28,8 @@ jobs:
         pip install uv
         uv venv
         source .venv/bin/activate
+        # make the venv's python/pytest/flake8 available to all later steps
+        echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
         uv pip install flake8 pytest
         if [ -f requirements.txt ]; then uv pip install -r requirements.txt; fi
 
