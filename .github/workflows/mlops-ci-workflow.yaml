@@ -114,6 +114,6 @@ jobs:
       uses: docker/build-push-action@v7
       with:
         push: true
-        context: .
+        context: ./streamlit_app
         file: streamlit_app/Dockerfile
         tags: ${{ vars.DOCKERHUB_USERNAME }}/mlops:streamlit-${{ env.SHORT_SHA }}
