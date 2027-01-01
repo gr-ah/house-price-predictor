@@ -102,10 +102,18 @@ jobs:
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v4
 
-    - name: Build and push FastAPI
+    - name: Build and Push FastAPI
       uses: docker/build-push-action@v7
       with:
         push: true
         context: .
         file: Dockerfile
         tags: ${{ vars.DOCKERHUB_USERNAME }}/mlops:fastapi-${{ env.SHORT_SHA }}
+
+    - name: Build and Push Streamlit
+      uses: docker/build-push-action@v7
+      with:
+        push: true
+        context: .
+        file: streamlit_app/Dockerfile
+        tags: ${{ vars.DOCKERHUB_USERNAME }}/mlops:streamlit-${{ env.SHORT_SHA }}
