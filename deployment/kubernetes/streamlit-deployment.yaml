@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: streamlit
+  name: streamlit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: streamlit
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: streamlit
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-creds
+      containers:
+      - image: alanchc/mlops:streamlit-43e3c16
+        name: mlops
+        ports:
+        - containerPort: 8501
+        resources: {}

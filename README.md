@@ -170,6 +170,39 @@ curl -X POST "http://localhost:8000/predict" \
 Be sure to replace `http://localhost:8000/predict` with actual endpoint based on where its running. 
 
 
+## Create Kind Cluster
+```
+Use Podman Desktop for single node Kubernetes Cluster
+
+or
+
+Kind multi-nodes Kubernetes Cluster
+
+git clone https://github.com/initcron/k8s-code.git
+cd k8s-code/helper/kind/
+kind create cluster --config kind-three-node-cluster.yaml
+kubectl cluster-info --context kind-kind
+kubectl get nodes
+kubectl get pod --all-namespaces
+
+Setup Visualiser
+cd ~
+git clone  https://github.com/schoolofdevops/kube-ops-view
+kubectl apply -f kube-ops-view/deploy/
+http://localhost:32000/
+
+
+### Reset Kubernetes Cluster
+kind get clusters
+kind delete cluster --name k8slab
+rm -rf  ~/.kube
+kind create cluster --name k8slab --config kind-three-node-cluster.yaml
+
+```
+
+
+
+
 ## 🧠 Learn More About MLOps
 
 This project is part of the [**MLOps Bootcamp**](https://schoolofdevops.com) at School of DevOps, where you'll learn how to:
